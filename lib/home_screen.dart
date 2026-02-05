@@ -15,19 +15,32 @@ class HomeScreen extends StatelessWidget {
         ),
         drawer: Drawer(
           child: ListView(
+            padding: EdgeInsets.all(0),
             children: [
               UserAccountsDrawerHeader(
                 decoration: BoxDecoration(color: Colors.teal),
-
                 currentAccountPicture: CircleAvatar(
                   backgroundImage: NetworkImage(
-                    'https://tse1.mm.bing.net/th/id/OIP.Z0Ml9BNcmFTKdtLSkRbr4gHaNK?rs=1&pid=ImgDetMain&o=7&rm=3',
+                    'https://tse1.mm.bing.net/th/id/OIP.rN5-1RRgi7ds74xrko4RjgHaFt?rs=1&pid=ImgDetMain&o=7&rm=3',
                   ),
                 ),
-                accountName: Text('Ahmad Butt'),
+                accountName: Text('Cr 7'),
                 accountEmail: Text('aj120262@gmail.com'),
               ),
-              ListTile(),
+              ListTile(
+                leading: Icon(Icons.home),
+                title: Text('home screen'),
+                onTap: () {
+                  Navigator.pushNamed(context, HomeScreen.id);
+                },
+              ),
+              ListTile(
+                leading: Icon(Icons.account_circle_sharp),
+                title: Text('Second screen'),
+                onTap: () {
+                  Navigator.pushNamed(context, Screen2.id);
+                },
+              ),
             ],
           ),
         ),

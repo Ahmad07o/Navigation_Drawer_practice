@@ -15,11 +15,20 @@ class _Screen3State extends State<Screen3> {
       appBar: AppBar(title: Text('Screen 3'), backgroundColor: Colors.indigo),
       body: Column(
         children: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            child: Text('back to screen 2'),
+          Expanded(
+            child: ListView.builder(
+              itemCount: 100,
+              itemBuilder: (context, index) {
+                return ListTile(
+                  leading: CircleAvatar(
+                    backgroundImage: NetworkImage(
+                      'https://tse1.mm.bing.net/th/id/OIP.rN5-1RRgi7ds74xrko4RjgHaFt?rs=1&pid=ImgDetMain&o=7&rm=3',
+                    ),
+                  ),
+                  title: Text('home screen'),
+                );
+              },
+            ),
           ),
         ],
       ),
